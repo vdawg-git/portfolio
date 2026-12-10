@@ -1,14 +1,16 @@
 .gridd {
 	display: grid;
 	grid-template-columns: repeat(4, 1fr);
-	grid-template-rows: repeat(2, 1fr);
+	grid-template-rows: repeat(1, 1fr);
 	filter: drop-shadow(
 		0 0 5px color-mix(in srgb, var(--color-red), transparent 75%)
 	);
 	text-shadow: none;
 
 	li {
-		outline: 4px var(--color-bg4) double;
+		border-right: 4px;
+		border-style: double;
+		border-color: var(--color-bg4);
 		outline-offset: -2px;
 		padding: 4px 12px;
 	}

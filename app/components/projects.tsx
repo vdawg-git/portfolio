@@ -5,14 +5,13 @@ import { getProjects } from "app/projects/utils"
 import clsx from "clsx"
 import type { MarkdownData } from "app/lib/markdown"
 import type React from "react"
-import { Button } from "./button"
 import { SectionContent, SectionLayout } from "./section"
 
 export function Projects() {
 	const projects = getProjects()
 
 	return (
-		<SectionLayout className="ember-crossings projects-band">
+		<SectionLayout className="ember-crossings projects-band h-full grow">
 			<SectionContent className={styles.projects}>
 				{projects
 					.sort((a, b) => {
@@ -31,7 +30,11 @@ export function Projects() {
 
 function ProjectItem({ metadata, slug }: MarkdownData) {
 	return (
-		<div className={`${styles.projectCell} group`} key={slug}>
+		<Link
+			href={`/projects/${slug}`}
+			className={`${styles.projectCell} group`}
+			key={slug}
+		>
 			{metadata.image && (
 				<Link
 					key={slug}
@@ -53,27 +56,17 @@ function ProjectItem({ metadata, slug }: MarkdownData) {
 			)}
 			<div className="flex flex-col justify-between grow items-start p-2 sm:p-[1ch]">
 				<div>
-					<Link
-						href={`/projects/${slug}`}
-						className="hover:underline text-base  text-fg        tracking-tight"
+					<h2
+						className="text-base  text-fg         tracking-tight"
 						style={
 							{ "--c": `var(--color-${metadata.color})` } as React.CSSProperties
 						}
 					>
 						{metadata.title}
-					</Link>
+					</h2>
 					<p className="text-gray2">{metadata.summary}</p>
 				</div>
-
-				<Button
-					className="justify-self-end mt-4"
-					as="a"
-					color="yellow"
-					href={`/projects/${slug}`}
-				>
-					Check out
-				</Button>
 			</div>
-		</div>
+		</Link>
 	)
 }

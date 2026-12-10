@@ -12,7 +12,23 @@
 	gap: 8px;
 	min-width: 0;
 	padding: clamp(20px, 2.5vw, 32px);
-	border-right: 1px solid var(--grid-minor);
+	border-right: 1px double var(--grid-minor);
+
+	&:hover {
+		background: color-mix(in srgb, var(--color-dimOrange) 5%, transparent);
+	}
+
+	&:hover:after {
+		position: absolute;
+		content: "";
+		inset: 0;
+		background:
+			radial-gradient(circle at 200% -100%, var(--color-orange), transparent),
+			url("/grain-dark.webp");
+		filter: contrast(200%);
+		mix-blend-mode: color-dodge;
+		pointer-events: none;
+	}
 }
 
 .projectCell:nth-child(3n),
@@ -20,7 +36,7 @@
 	border-right: 0;
 }
 .projectCell:nth-child(n + 4) {
-	border-top: 1px solid var(--grid-minor);
+	border-top: 1px double var(--grid-minor);
 }
 
 /* Fill the one vacant cell when the final desktop row has two projects,
@@ -28,19 +44,16 @@
 @media (min-width: 901px) {
 	.projects:has(> .projectCell:nth-child(3n + 2):last-child)::after {
 		content: "";
-		border-top: 1px solid var(--grid-minor);
+		border-top: 1px double var(--grid-minor);
 	}
 }
 
-.projectCell:hover {
-	background: rgb(216 166 87 / 5%);
-}
 .projectCell:focus-within {
 	background: rgb(216 166 87 / 7%);
 }
 
 .projects .imgFilter {
-	filter: saturate(2.5) sepia(0.6) var(--pixelate);
+	filter: saturate(2.5) sepia(0.6);
 }
 .projects :global(.group):hover .imgFilter,
 .projects :global(.group):focus-within .imgFilter {
@@ -49,12 +62,18 @@
 
 .projectsGlow {
 	position: absolute;
-	inset: 0;
+	right: -50%;
+	bottom: 6rem;
+	z-index: 10;
+	width: 150%;
+	height: 100%;
+	contain: layout size style;
 	pointer-events: none;
+	mix-blend-mode: color-dodge;
 	background: radial-gradient(
-		ellipse at 70% 75%,
-		rgb(231 138 78 / 6%),
-		transparent 55%
+		ellipse,
+		color-mix(in srgb, var(--color-fg) 50%, transparent),
+		transparent 60%
 	);
 }
 
@@ -63,13 +82,13 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 	.projectCell:nth-child(3n) {
-		border-right: 1px solid var(--grid-minor);
+		border-right: 1px double var(--grid-minor);
 	}
 	.projectCell:nth-child(2n) {
 		border-right: 0;
 	}
 	.projectCell:nth-child(3) {
-		border-top: 1px solid var(--grid-minor);
+		border-top: 1px double var(--grid-minor);
 	}
 }
 
@@ -79,7 +98,7 @@
 	}
 	.projectCell {
 		border-right: 0 !important;
-		border-top: 1px solid var(--grid-minor);
+		border-top: 1px double var(--grid-minor);
 	}
 	.projectCell:first-child {
 		border-top: 0;

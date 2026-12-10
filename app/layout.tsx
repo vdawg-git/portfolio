@@ -47,7 +47,7 @@ export default function RootLayout({
 			<body className="antialiased relative overflow-x-hidden min-h-screen  bg-bg0">
 				<main className="min-h-screen  min-w-0  z-20  flex flex-col ">
 					<Navbar />
-					<div className="grow h-full">{children}</div>
+					<div className="grow h-full flex flex-col">{children}</div>
 					<Footer />
 				</main>
 

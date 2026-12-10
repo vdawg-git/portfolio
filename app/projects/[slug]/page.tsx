@@ -118,18 +118,18 @@ export default async function Project(props: { params: Promise<Parameter> }) {
 						)}
 					</div>
 
-					{metadata.techs?.length ?
+					{metadata.techs?.length && (
 						<div className={styles.stack}>
 							<h2 className={styles.stackTitle}>Tech stack</h2>
 							<TechStackList techs={metadata.techs} />
 						</div>
-					:	null}
+					)}
 				</SectionContent>
 			</SectionLayout>
 
 			<SectionLayout border="minor">
 				<SectionContent>
-					<article className={`prose ${styles.article}`}>
+					<article className={`prose px-4 md:px-6 pb-8 ${styles.article}`}>
 						<CustomMDX
 							source={content}
 							components={{

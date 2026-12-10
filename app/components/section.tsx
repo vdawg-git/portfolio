@@ -17,8 +17,14 @@ function SectionContent({
 	const Root = asChild ? Slot : "div"
 
 	return (
-		<Root className={cn("grid-frame", styles.sectionContent, classWrapper)}>
-			<div className={cn("section-inner", styles.sectionInner, className)}>
+		<Root className={cn(styles.sectionContent, classWrapper)}>
+			<div
+				className={cn(
+					"border-ember-faint section-inner",
+					styles.sectionInner,
+					className
+				)}
+			>
 				{children}
 			</div>
 		</Root>
@@ -29,17 +35,23 @@ function SectionLayout({
 	children,
 	className,
 	asChild,
-	border = "major"
+	border = "major",
+	borderTop = "double"
 }: {
 	children: ReactNode
 	className?: string
 	asChild?: boolean
 	border?: "major" | "minor"
+	borderTop?: "double" | "single"
 }) {
 	const Root = asChild ? Slot : "section"
 
 	return (
-		<Root className={cn(styles.sectionBand, className)} data-border={border}>
+		<Root
+			className={cn(styles.sectionBand, className)}
+			data-border={border}
+			data-border-top={borderTop}
+		>
 			{children}
 		</Root>
 	)

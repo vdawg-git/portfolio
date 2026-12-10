@@ -23,6 +23,9 @@
 	--color-dimAqua: #72966c;
 	--color-dimBlue: #68948a;
 	--color-dimPurple: #ab6c7d;
+	--color-ember-deep: #765335;
+	--color-ember-muted: rgba(150, 100, 60, 0.5);
+	--color-ember-faint: rgb(216 166 87 / 24%);
 	--color-bg0: #0a0a0a;
 	--color-bg1: #1c1c1c;
 	--color-bg: #292828;
@@ -34,9 +37,9 @@
 	--color-bg7: #5a524c;
 	--color-bg8: #665c54;
 	--color-bg9: #7c6f64;
-	--color-gray0: #7c6f64;
-	--color-gray1: #928374;
-	--color-gray2: #a89984;
+	--color-gray0: #886b59;
+	--color-gray1: #9e7f69;
+	--color-gray2: #b39378;
 }
 
 .text-lg,
@@ -64,9 +67,9 @@ html {
 	--grid-frame: 1100px;
 	--grid-gutter: clamp(12px, 3vw, 36px);
 	--grid-major-width: 6px;
-	--grid-rail: #765335;
-	--grid-rule: rgba(150, 100, 60, 0.5);
-	--grid-minor: rgb(216 166 87 / 24%);
+	--grid-rail: var(--color-ember-deep);
+	--grid-rule: var(--color-ember-muted);
+	--grid-minor: var(--color-ember-faint);
 	/* The same centered width drives the content rails and outer gutter details. */
 	--grid-content-width: min(
 		calc(100% - 2 * var(--grid-gutter)),
@@ -112,15 +115,6 @@ body::after {
 		left calc(var(--grid-side-space) / 2) top,
 		right calc(var(--grid-side-space) / 2) top;
 	background-repeat: no-repeat;
-}
-
-.grid-frame {
-	width: var(--grid-content-width);
-	margin-inline: auto;
-	border-inline: var(--grid-major-width) double var(--grid-rail);
-	box-shadow:
-		-4px 0 16px rgb(231 138 78 / 5%),
-		4px 0 16px rgb(231 138 78 / 5%);
 }
 
 h1,

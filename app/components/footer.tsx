@@ -4,18 +4,17 @@ import { SectionContent, SectionLayout } from "./section"
 
 export default function Footer() {
 	return (
-		<SectionLayout asChild>
+		<SectionLayout asChild border="major" border-top="double">
 			<footer>
 				<SectionContent
-					className={`max-sm:flex-col ${styles.gridd}`}
-					classWrapper="border-double text-bg4"
+					className={`max-sm:flex-col border-double border-t-4 ${styles.gridd}`}
 				>
-					<ul className="font-sm    flex flex-col  md:flex-row  ">
+					<ul className="font-sm  flex flex-col  md:flex-row  ">
 						{links.map(({ label, link, Icon }) => (
-							<li key={link}>
+							<li key={link} className="text-dimOrange">
 								<a rel="noopener noreferrer" target="_blank" href={link}>
 									<Icon />
-									<p className="">{label}</p>
+									<p className="text-dimOrange">{label}</p>
 								</a>
 							</li>
 						))}

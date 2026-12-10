@@ -45,12 +45,13 @@ export default function RootLayout({
 			<link rel="icon" href="/logo.svg" sizes="any" />
 
 			<body className="antialiased relative overflow-x-hidden min-h-screen  bg-bg0">
-				<main className="min-h-screen  min-w-0  z-20  flex flex-col ">
+				<main className="min-h-screen  min-w-0 z-20  flex flex-col ">
 					<Navbar />
 					<div className="grow h-full flex flex-col">{children}</div>
 					<Footer />
 				</main>
 
+				{/*Grain*/}
 				<div
 					className="absolute bg-repeat  mix-blend-hard-light opacity-1 size-full inset-0 pointer-events-none"
 					style={{ backgroundImage: "url('/grain.webp')" }}
@@ -71,17 +72,6 @@ export default function RootLayout({
 				</div>
 
 				<BackgroundCode />
-
-				{/* pixel filter  */}
-				<svg className="size-0">
-					<filter id="pixelate" x="0" y="0">
-						<feFlood x="2" y="2" height="1" width="1" />
-						<feComposite width="5" height="5" />
-						<feTile result="a" />
-						<feComposite in="SourceGraphic" in2="a" operator="in" />
-						<feMorphology operator="dilate" radius="2.5" />
-					</filter>
-				</svg>
 			</body>
 		</html>
 	)

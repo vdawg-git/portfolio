@@ -3,11 +3,12 @@
 	width: 100%;
 	min-width: 0;
 	box-shadow: 0 -3px 14px rgb(231 138 78 / 7%);
-	display: flex;
+	display: grid;
 	flex-direction: row;
+	grid-template-columns: minmax(0, 1fr) var(--grid-content-width) minmax(0, 1fr);
+	gap: 24px;
 
-	/* Subsections keep the full-width alignment, without the weight or glow of a
-	   page break. Their boundaries use the same quiet rule as the inner cells. */
+	/* Subsections keep the full-width alignment, without the weight or glow of a page break. Their boundaries use the same quiet rule as the inner cells. */
 	&[data-border="minor"] {
 		box-shadow: none;
 	}
@@ -16,41 +17,25 @@
 .sectionContent {
 	position: relative;
 	min-width: 0;
-	width: var(--grid-content-width);
+	/*width: var(--grid-content-width);*/
 	margin-inline: auto;
 	border-inline: var(--grid-major-width) double var(--grid-rail);
 	box-shadow:
 		-4px 0 16px rgb(231 138 78 / 5%),
 		4px 0 16px rgb(231 138 78 / 5%);
-
-	.sectionBand:global(.ember-crossings) &::before,
-	.sectionBand:global(.ember-crossings) &::after {
-		content: "";
-		position: absolute;
-		z-index: 2;
-		top: calc(var(--grid-major-width) / -2 - 1px);
-		width: 8px;
-		height: 8px;
-		background: var(--color-orange);
-		box-shadow: 0 0 9px rgb(231 138 78 / 50%);
-		transform: rotate(45deg);
-		pointer-events: none;
-	}
-
-	.sectionBand:global(.ember-crossings) &::before {
-		left: -7px;
-	}
-
-	.sectionBand:global(.ember-crossings) &::after {
-		right: -7px;
-	}
 }
 
 .sectionInner {
 	min-width: 0;
+}
 
-	&:global(.hero-content) > * {
-		max-width: 42rem;
+.side {
+	&[data-side="left"] {
+		background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3cline  x1='100%25' y1='0' x2='100%25' y2='100%25'  width='100%25' height='100%25' fill='none' stroke='%233c3836' stroke-width='1' stroke-dasharray='6%2c 14' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+	}
+
+	&[data-side="right"] {
+		background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3cline  x1='2' y1='0' x2='2' y2='100%25'  width='100%25' height='100%25' fill='none' stroke='%233c3836' stroke-width='1' stroke-dasharray='6%2c 14' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
 	}
 }
 
@@ -60,14 +45,24 @@
 	}
 }
 
-@media (max-width: 640px) {
-	footer.sectionBand :global(.section-inner) {
-		padding: 28px 20px;
-	}
+.sectionBand.ember-crossings &::before,
+.sectionBand.ember-crossings &::after {
+	content: "";
+	position: absolute;
+	z-index: 2;
+	top: calc(var(--grid-major-width) / -2 - 1px);
+	width: 8px;
+	height: 8px;
+	background: var(--color-orange);
+	box-shadow: 0 0 9px rgb(231 138 78 / 50%);
+	transform: rotate(45deg);
+	pointer-events: none;
+}
 
-	.sectionBand:global(.ember-crossings) .sectionContent::before,
-	.sectionBand:global(.ember-crossings) .sectionContent::after {
-		width: 7px;
-		height: 7px;
-	}
+.sectionBand.ember-crossings &::before {
+	left: -7px;
+}
+
+.sectionBand.ember-crossings &::after {
+	right: -7px;
 }

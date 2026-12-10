@@ -2,15 +2,9 @@
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	padding: 0;
-	text-shadow: none;
 
 	.imgFilter {
 		filter: saturate(2.5) sepia(0.6);
-	}
-
-	:global(.group):hover .imgFilter,
-	:global(.group):focus-within .imgFilter {
-		filter: none;
 	}
 }
 
@@ -21,7 +15,7 @@
 	gap: 8px;
 	min-width: 0;
 	padding: clamp(20px, 2.5vw, 32px);
-	border-right: 1px double var(--grid-minor);
+	border: 4px ridge var(--grid-minor);
 
 	&:hover {
 		background: color-mix(in srgb, var(--color-dimOrange) 5%, transparent);
@@ -42,14 +36,6 @@
 		@media (prefers-reduced-motion: reduce) {
 			animation: none;
 		}
-	}
-
-	&:is(:nth-child(3n), :last-child) {
-		border-right: 0;
-	}
-
-	&:nth-child(n + 4) {
-		border-top: 1px double var(--grid-minor);
 	}
 
 	&:focus-within {

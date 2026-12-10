@@ -36,25 +36,35 @@ function SectionLayout({
 	className,
 	asChild,
 	border = "major",
-	borderTop = "double"
+	borderTop = "double",
+	classInner
 }: {
 	children: ReactNode
 	className?: string
 	asChild?: boolean
 	border?: "major" | "minor"
 	borderTop?: "double" | "single"
+	classInner?: string
 }) {
 	const Root = asChild ? Slot : "section"
 
 	return (
-		<Root
+		<div
 			className={cn(styles.sectionBand, className)}
 			data-border={border}
 			data-border-top={borderTop}
 		>
-			{children}
-		</Root>
+			<Side side="left" />
+			<Root className={cn("border-t-2 border-double", classInner)}>
+				{children}
+			</Root>
+			<Side side="right" />
+		</div>
 	)
+}
+
+function Side({ side }: { side: "left" | "right" }) {
+	return <div aria-hidden="true" data-side={side} className={styles.side} />
 }
 
 export { SectionContent, SectionLayout }

@@ -36,6 +36,7 @@ export type Tech =
 	| "svelte"
 	| "linux"
 	| "photoshop"
+	| "camera"
 	| "rxjs"
 	| "electron"
 	| "redux"
@@ -72,6 +73,10 @@ const techstacks: Data = {
 	photoshop: {
 		name: "Photoshop",
 		Icon: () => <SkillIconsPhotoshop />
+	},
+	camera: {
+		name: "Camera",
+		Icon: () => <img src="/images/projects/camera.svg" alt="" />
 	},
 	react: {
 		name: "React",

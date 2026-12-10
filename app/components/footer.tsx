@@ -19,6 +19,18 @@ export default function Footer() {
 							</li>
 						))}
 					</ul>
+					<ul className="col-start-2 -col-end-1 max-sm:row-start-1 max-sm:row-end-2">
+						<li className="flex items-center justify-start sm:justify-end">
+							<a
+								rel="noopener noreferrer"
+								target="_blank"
+								href="https://github.com/vdawg-git/vdawg-git.github.io"
+							>
+								<div className="i-pixelarticons-external-link size-6" />
+								<p className="text-dimOrange">view source</p>
+							</a>
+						</li>
+					</ul>
 				</SectionContent>
 
 				<div className="bg-radial-[150%_100%_at_50%_100%] absolute bottom-0 inset-x-0 mix-blend-color-dodge from-fg0 to-transparent to-70% h-120 w-full z-50 contain-[layout_paint_size_strict]    pointer-events-none"></div>

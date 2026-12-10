@@ -36,7 +36,7 @@ function ProjectItem({ metadata, slug }: MarkdownData) {
 			key={slug}
 		>
 			{metadata.image && (
-				<div key={slug} className="flex shrink-0 justify-center self-center">
+				<div key={slug} className="flex shrink-0 justify-center self-center ">
 					<img
 						src={metadata.image}
 						alt={metadata.title}

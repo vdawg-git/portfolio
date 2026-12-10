@@ -12,6 +12,7 @@ export function Navbar() {
 	return (
 		<SectionLayout
 			className={`z-50 text-dimYellow justify-center ${styles.nav}`}
+			classInner="border-t-0"
 		>
 			<SectionContent asChild>
 				<nav

@@ -1,7 +1,17 @@
 ---
 title: "Moo"
 summary: "TUI music libary with smart playlists"
-techs: ["typescript", "bun", "react", "opentui", "xstate", "rxjs", "sqlite", "drizzle"]
+techs:
+  [
+    "typescript",
+    "bun",
+    "react",
+    "opentui",
+    "xstate",
+    "rxjs",
+    "sqlite",
+    "drizzle"
+  ]
 image: "/images/projects/moo.svg"
 sort: 99
 color: "yellow"
@@ -13,41 +23,9 @@ link: "https://github.com/vdawg-git/moo"
 A terminal music player/library with nice declaritive smart-playlists.
 The playlists are easy to create, back-up and version control. Just simple YAML.
 
-## Example smart playlist
-
-A playlist is a `.yml` file in `~/.config/moo/playlists/`. Rules can combine `all` and `any` to filter tracks by their metadata:
-
-```yaml
-rules:
-  - all:
-      - genre:
-          includes: "electronic"
-      - any:
-          - artist:
-              includes: "Daft Punk"
-          - title:
-              includes: "remix"
-```
-
 ## Preview
 
 ![Screenshot of Moo](/images/projects/moo.webp)
-
-## Techstack
-
-React, OpenTui with React bindings, Bun for native Typescript execution and to compile the binary.
-State is managed through XState/Store in conjunction with RxJs.
-The database is SQLite with Drizzle.
-
-## The Story
-
-It started back in the days with iTunes. I discovered that it offererd decent smart-playlists, even if the GUI was a bit off.
-But they worked and I spent a lot of time tweaking them. But I also lost them everytime I messed up my PC. Which happened too often.
-
-Slowly I stopped spending too much time on them. And then I also switched to Linux.
-The only app with somewhat decent smart-playlists I could find was Rhytimbox.
-But nothing was "optimal". I could do it better.
-So I am. As a (not so) simple TUI app.
 
 ## Features:
 
@@ -63,3 +41,37 @@ Change mood/genre of the track while you listen to your playlists and curate the
 
 **Device sync**
 (not implemented yet): Sync playlists to your phone
+
+## The Story
+
+It started back in the days with iTunes. I discovered that it offererd decent smart-playlists, even if the GUI was a bit off.
+But they worked and I spent a lot of time tweaking them. But I also lost them everytime I messed up my PC. Which happened too often.
+
+Slowly I stopped spending too much time on them. And then I also switched to Linux.
+The only app with somewhat decent smart-playlists I could find was Rhytimbox.
+But nothing was "optimal". I could do it better.
+So I did. As a (not so) simple TUI app.
+
+## Example smart playlist
+
+A playlist is a `.yml` file in `~/.config/moo/playlists/`. Rules can combine `all` and `any` to filter tracks by their metadata, which can also be nested again:
+
+```yaml
+# example.yml
+# Typed with a generated JSON schema
+rules:
+  - all:
+      - genre:
+          includes: "ambient" # Case insensitive by default
+      - any:
+          - artist:
+              includes: "Dj Okawari" # Arrays or single items are supported
+          - title:
+              includes: "slowed"
+```
+
+## Techstack
+
+React, OpenTui with React bindings, Bun for native Typescript execution and to compile the binary.
+State is managed through XState/Store in conjunction with RxJs.
+The database is SQLite with Drizzle.

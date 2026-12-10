@@ -18,6 +18,11 @@
 	contain: style layout size;
 	font-size: 0.5rem;
 	opacity: 0.15;
+
+	@supports (animation-timeline: scroll(root block)) {
+		animation: code-parallax linear both;
+		animation-timeline: scroll(root block);
+	}
 }
 
 @keyframes code-parallax {
@@ -26,13 +31,6 @@
 	}
 
 	to {
-		transform: translateY(calc(55% - 50vh));
-	}
-}
-
-@supports (animation-timeline: scroll(root block)) {
-	.codeLayer {
-		animation: code-parallax linear both;
-		animation-timeline: scroll(root block);
+		transform: translateY(6%);
 	}
 }

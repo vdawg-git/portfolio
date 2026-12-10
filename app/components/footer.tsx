@@ -7,7 +7,7 @@ export default function Footer() {
 		<SectionLayout asChild border="major" border-top="double">
 			<footer>
 				<SectionContent
-					className={`max-sm:flex-col border-double border-t-4 ${styles.gridd}`}
+					className={`max-sm:flex-col border-double border-t-4 border-b-4 ${styles.gridd}`}
 				>
 					<ul className="font-sm  flex flex-col  md:flex-row  ">
 						{links.map(({ label, link, Icon }) => (

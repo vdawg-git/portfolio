@@ -78,43 +78,57 @@ html {
 	--grid-side-space: calc((100% - var(--grid-content-width)) / 2);
 }
 
-body::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: 0;
-	pointer-events: none;
-	background-image:
-		linear-gradient(to right, rgb(216 166 87 / 2%) 1px, transparent 1px),
-		linear-gradient(to bottom, rgb(216 166 87 / 2%) 1px, transparent 1px);
-	background-size: 40px 40px;
-}
+body {
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+		background-image:
+			linear-gradient(to right, rgb(216 166 87 / 2%) 1px, transparent 1px),
+			linear-gradient(to bottom, rgb(216 166 87 / 2%) 1px, transparent 1px);
+		background-size: 40px 40px;
+	}
 
-/* A pair of quiet guide rails bisects the outer fields; none enter the frame. */
-body::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: 0;
-	pointer-events: none;
-	background-image:
-		linear-gradient(
-			to right,
-			transparent,
-			rgb(216 166 87 / 16%) 1px,
-			transparent 2px
-		),
-		linear-gradient(
-			to right,
-			transparent,
-			rgb(216 166 87 / 16%) 1px,
-			transparent 2px
-		);
-	background-size: 3px 100%;
-	background-position:
-		left calc(var(--grid-side-space) / 2) top,
-		right calc(var(--grid-side-space) / 2) top;
-	background-repeat: no-repeat;
+	/* A pair of quiet guide rails bisects the outer fields; none enter the frame. */
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+		background-image:
+			linear-gradient(
+				to right,
+				transparent,
+				rgb(216 166 87 / 16%) 1px,
+				transparent 2px
+			),
+			linear-gradient(
+				to right,
+				transparent,
+				rgb(216 166 87 / 16%) 1px,
+				transparent 2px
+			);
+		background-size: 3px 100%;
+		background-position:
+			left calc(var(--grid-side-space) / 2) top,
+			right calc(var(--grid-side-space) / 2) top;
+		background-repeat: no-repeat;
+	}
+
+	@media (max-width: 1239px) {
+		&::after {
+			display: none;
+		}
+	}
+
+	@media (max-width: 640px) {
+		&::before {
+			display: none;
+		}
+	}
 }
 
 h1,
@@ -125,18 +139,6 @@ h5,
 h6,
 .title {
 	font-family: "DepartureMono", "Courier Prime", monospace;
-}
-
-@media (max-width: 1239px) {
-	body::after {
-		display: none;
-	}
-}
-
-@media (max-width: 640px) {
-	body::before {
-		display: none;
-	}
 }
 
 /* icons */
@@ -166,14 +168,16 @@ svg[width="1em"][height="1em"] {
 	@apply text-gray2 text-xl;
 }
 
-.prose .anchor {
-	@apply absolute invisible no-underline;
+.prose {
+	.anchor {
+		@apply absolute invisible no-underline;
 
-	margin-left: -1em;
-	padding-right: 0.5em;
-	width: 80%;
-	max-width: 700px;
-	cursor: pointer;
+		margin-left: -1em;
+		padding-right: 0.5em;
+		width: 80%;
+		max-width: 700px;
+		cursor: pointer;
+	}
 }
 
 .anchor:hover {
@@ -184,66 +188,106 @@ svg[width="1em"][height="1em"] {
 	@apply underline   decoration-gray2 underline-offset-2 decoration-[0.1em];
 } */
 
-.prose .anchor:after {
-	@apply text-current;
-	content: "#";
-}
+.prose {
+	.anchor::after {
+		@apply text-current;
+		content: "#";
+	}
 
-.prose *:hover > .anchor {
-	@apply visible;
-}
+	*:hover > .anchor {
+		@apply visible;
+	}
 
-.prose pre {
-	background-color: color-mix(in srgb, black 30%, theme(colors.bg0));
-	@apply !leading-[1]  overflow-x-auto border-6 border-double    border-bg py-2 px-3;
-}
+	pre {
+		background-color: color-mix(in srgb, black 30%, theme(colors.bg0));
+		@apply !leading-[1]  overflow-x-auto border-6 border-double    border-bg py-2 px-3;
+	}
 
-.prose code {
-	@apply px-4 py-2;
-}
+	code {
+		@apply px-4 py-2;
+	}
 
-.prose pre code {
-	@apply text-[14px];
-	border: initial;
-}
+	pre code {
+		@apply text-[14px];
+		border: initial;
+	}
 
-.prose img {
-	/* Don't apply styles to next/image */
-	@apply m-0 p-1;
-	border: 4px double var(--color-bg);
-	/* box-shadow: 6px 6px 0px var(--color-bg); */
-}
+	pre.th-code {
+		color: var(--color-fg);
 
-.prose p {
-	@apply my-4  max-w-[80ch];
-}
+		.th-comment,
+		.th-meta {
+			color: var(--color-gray1);
+		}
 
-.prose h1 {
-	@apply font-bold text-red text-lg  mt-6 mb-2;
-}
+		.th-property,
+		.th-attr,
+		.th-type {
+			color: var(--color-orange);
+		}
 
-.prose h2 {
-	@apply font-medium text-green text-lg  mt-6 mb-2;
-}
+		.th-string,
+		.th-inserted {
+			color: var(--color-green);
+		}
 
-.prose h3 {
-	@apply font-medium text-blue  mt-6 mb-2;
-}
+		.th-keyword,
+		.th-deleted,
+		.th-operator {
+			color: var(--color-red);
+		}
 
-.prose h4 {
-	@apply font-medium  mt-6 mb-2;
-}
+		.th-literal,
+		.th-number,
+		.th-variable {
+			color: var(--color-purple);
+		}
 
-.prose strong {
-	@apply font-medium;
-}
+		.th-function,
+		.th-command,
+		.th-tag {
+			color: var(--color-blue);
+		}
+	}
 
-.prose ul {
-	@apply list-disc pl-6;
-}
+	img {
+		/* Don't apply styles to next/image */
+		@apply m-0 p-1;
+		border: 4px double var(--color-bg);
+		/* box-shadow: 6px 6px 0px var(--color-bg); */
+	}
 
-.prose ol {
-	@apply list-decimal pl-6;
+	p {
+		@apply my-4  max-w-[80ch];
+	}
+
+	h1 {
+		@apply font-bold text-red text-lg  mt-6 mb-2;
+	}
+
+	h2 {
+		@apply font-medium text-green text-lg  mt-6 mb-2;
+	}
+
+	h3 {
+		@apply font-medium text-blue  mt-6 mb-2;
+	}
+
+	h4 {
+		@apply font-medium  mt-6 mb-2;
+	}
+
+	strong {
+		@apply font-medium;
+	}
+
+	ul {
+		@apply list-disc pl-6;
+	}
+
+	ol {
+		@apply list-decimal pl-6;
+	}
 }
 
 /* .prose > :first-child { */

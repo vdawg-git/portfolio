@@ -1,7 +1,13 @@
+import "server-only"
 import Link from "next/link"
 import { MDXRemote, type MDXRemoteProps } from "next-mdx-remote/rsc"
-import { highlight } from "sugar-high"
+import { createHighlighter } from "@tanstack/highlight/core"
+import { yaml } from "@tanstack/highlight/languages/yaml"
+import { rehypeHighlightCodeBlocks } from "@tanstack/highlight/rehype"
 import React, { type JSX } from "react"
+
+const highlighter = createHighlighter({ languages: [yaml] })
+const highlightCodeBlocks = rehypeHighlightCodeBlocks({ highlighter })
 
 function Table({ data }) {
 	let headers = data.headers.map((header, index) => (
@@ -41,11 +47,6 @@ function CustomLink(props: JSX.IntrinsicElements["a"]) {
 	}
 
 	return <a target="_blank" rel="noopener noreferrer" {...props} />
-}
-
-function Code({ children, ...props }) {
-	const codeHTML = highlight(children)
-	return <code dangerouslySetInnerHTML={{ __html: codeHTML }} {...props} />
 }
 
 function slugify(string: string) {
@@ -90,7 +91,6 @@ const components = {
 	h5: createHeading(5),
 	h6: createHeading(6),
 	a: CustomLink,
-	code: Code,
 	Table
 }
 
@@ -98,6 +98,16 @@ export function CustomMDX(props: MDXRemoteProps) {
 	return (
 		<MDXRemote
 			{...props}
+			options={{
+				...props.options,
+				mdxOptions: {
+					...props.options?.mdxOptions,
+					rehypePlugins: [
+					...(props.options?.mdxOptions?.rehypePlugins || []),
+					() => highlightCodeBlocks
+				]
+				}
+			}}
 			components={{ ...components, ...(props.components || {}) }}
 		/>
 	)

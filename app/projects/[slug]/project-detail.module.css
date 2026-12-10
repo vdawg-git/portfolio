@@ -112,10 +112,10 @@
 .article :global(h2:first-child) {
 	margin-top: 0;
 	padding-top: 0;
-}
 
-.article :global(h2:first-child)::before {
-	content: none;
+	&::before {
+		content: none;
+	}
 }
 
 .article :global(h3) {
@@ -144,10 +144,12 @@
 	width: auto;
 }
 
-.article :global(.anchor:hover),
-.article :global(*:hover > .anchor),
-.article :global(.anchor:focus-visible) {
-	opacity: 1;
+.article {
+	:global(.anchor:hover),
+	:global(*:hover > .anchor),
+	:global(.anchor:focus-visible) {
+		opacity: 1;
+	}
 }
 
 @media (max-width: 640px) {

@@ -36,11 +36,7 @@ function ProjectItem({ metadata, slug }: MarkdownData) {
 			key={slug}
 		>
 			{metadata.image && (
-				<Link
-					key={slug}
-					className="flex shrink-0 justify-center self-center"
-					href={`/projects/${slug}`}
-				>
+				<div key={slug} className="flex shrink-0 justify-center self-center">
 					<img
 						src={metadata.image}
 						alt={metadata.title}
@@ -52,12 +48,12 @@ function ProjectItem({ metadata, slug }: MarkdownData) {
 							!metadata.pixelate && "md:[--pixelate:url(#pixelate)]"
 						)}
 					/>
-				</Link>
+				</div>
 			)}
 			<div className="flex flex-col justify-between grow items-start p-2 sm:p-[1ch]">
 				<div>
 					<h2
-						className="text-base  text-fg         tracking-tight"
+						className="text-base group-hover:text-orange  text-fg tracking-tight"
 						style={
 							{ "--c": `var(--color-${metadata.color})` } as React.CSSProperties
 						}

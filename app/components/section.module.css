@@ -5,12 +5,12 @@
 	box-shadow: 0 -3px 14px rgb(231 138 78 / 7%);
 	display: flex;
 	flex-direction: row;
-}
 
-/* Subsections keep the full-width alignment, without the weight or glow of a
-   page break. Their boundaries use the same quiet rule as the inner cells. */
-.sectionBand[data-border="minor"] {
-	box-shadow: none;
+	/* Subsections keep the full-width alignment, without the weight or glow of a
+	   page break. Their boundaries use the same quiet rule as the inner cells. */
+	&[data-border="minor"] {
+		box-shadow: none;
+	}
 }
 
 .sectionContent {
@@ -22,38 +22,36 @@
 	box-shadow:
 		-4px 0 16px rgb(231 138 78 / 5%),
 		4px 0 16px rgb(231 138 78 / 5%);
+
+	.sectionBand:global(.ember-crossings) &::before,
+	.sectionBand:global(.ember-crossings) &::after {
+		content: "";
+		position: absolute;
+		z-index: 2;
+		top: calc(var(--grid-major-width) / -2 - 1px);
+		width: 8px;
+		height: 8px;
+		background: var(--color-orange);
+		box-shadow: 0 0 9px rgb(231 138 78 / 50%);
+		transform: rotate(45deg);
+		pointer-events: none;
+	}
+
+	.sectionBand:global(.ember-crossings) &::before {
+		left: -7px;
+	}
+
+	.sectionBand:global(.ember-crossings) &::after {
+		right: -7px;
+	}
 }
 
 .sectionInner {
 	min-width: 0;
-}
 
-.sectionInner:global(.hero-content) > * {
-	max-width: 42rem;
-}
-
-/* The marks belong to the band, at the intersections of its one top rule
-   and the frame rails. No decoration enters the reading or focus order. */
-.sectionBand:global(.ember-crossings) .sectionContent::before,
-.sectionBand:global(.ember-crossings) .sectionContent::after {
-	content: "";
-	position: absolute;
-	z-index: 2;
-	top: calc(var(--grid-major-width) / -2 - 1px);
-	width: 8px;
-	height: 8px;
-	background: var(--color-orange);
-	box-shadow: 0 0 9px rgb(231 138 78 / 50%);
-	transform: rotate(45deg);
-	pointer-events: none;
-}
-
-.sectionBand:global(.ember-crossings) .sectionContent::before {
-	left: -7px;
-}
-
-.sectionBand:global(.ember-crossings) .sectionContent::after {
-	right: -7px;
+	&:global(.hero-content) > * {
+		max-width: 42rem;
+	}
 }
 
 @media (max-width: 1239px) {

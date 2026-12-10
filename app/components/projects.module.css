@@ -3,6 +3,15 @@
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	padding: 0;
 	text-shadow: none;
+
+	.imgFilter {
+		filter: saturate(2.5) sepia(0.6);
+	}
+
+	:global(.group):hover .imgFilter,
+	:global(.group):focus-within .imgFilter {
+		filter: none;
+	}
 }
 
 .projectCell {
@@ -18,7 +27,7 @@
 		background: color-mix(in srgb, var(--color-dimOrange) 5%, transparent);
 	}
 
-	&:hover:after {
+	&:hover::after {
 		position: absolute;
 		content: "";
 		inset: 0;
@@ -28,15 +37,58 @@
 		filter: contrast(200%);
 		mix-blend-mode: color-dodge;
 		pointer-events: none;
+		animation: grain-drift 0.5s steps(1, end) infinite;
+
+		@media (prefers-reduced-motion: reduce) {
+			animation: none;
+		}
+	}
+
+	&:is(:nth-child(3n), :last-child) {
+		border-right: 0;
+	}
+
+	&:nth-child(n + 4) {
+		border-top: 1px double var(--grid-minor);
+	}
+
+	&:focus-within {
+		background: rgb(216 166 87 / 7%);
 	}
 }
 
-.projectCell:nth-child(3n),
-.projectCell:last-child {
-	border-right: 0;
-}
-.projectCell:nth-child(n + 4) {
-	border-top: 1px double var(--grid-minor);
+@keyframes grain-drift {
+	0%,
+	100% {
+		background-position:
+			0 0,
+			0 0;
+	}
+	13% {
+		background-position:
+			0 0,
+			17px -11px;
+	}
+	31% {
+		background-position:
+			0 0,
+			-23px 7px;
+	}
+	47% {
+		background-position:
+			0 0,
+			9px 21px;
+	}
+	68% {
+		background-position:
+			0 0,
+			-14px -19px;
+	}
+	83% {
+		background-position:
+			0 0,
+			26px 4px;
+	}
 }
 
 /* Fill the one vacant cell when the final desktop row has two projects,
@@ -46,18 +98,6 @@
 		content: "";
 		border-top: 1px double var(--grid-minor);
 	}
-}
-
-.projectCell:focus-within {
-	background: rgb(216 166 87 / 7%);
-}
-
-.projects .imgFilter {
-	filter: saturate(2.5) sepia(0.6);
-}
-.projects :global(.group):hover .imgFilter,
-.projects :global(.group):focus-within .imgFilter {
-	filter: none;
 }
 
 .projectsGlow {

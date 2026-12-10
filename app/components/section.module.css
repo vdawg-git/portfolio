@@ -6,7 +6,7 @@
 	display: grid;
 	flex-direction: row;
 	grid-template-columns: minmax(0, 1fr) var(--grid-content-width) minmax(0, 1fr);
-	gap: 24px;
+	gap: min(24px, var(--grid-gutter));
 
 	/* Subsections keep the full-width alignment, without the weight or glow of a page break. Their boundaries use the same quiet rule as the inner cells. */
 	&[data-border="minor"] {

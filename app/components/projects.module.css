@@ -1,6 +1,8 @@
 .projects {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
+	align-content: start;
+	min-height: 100%;
 	padding: 0;
 
 	.imgFilter {
@@ -15,7 +17,8 @@
 	gap: 8px;
 	min-width: 0;
 	padding: clamp(20px, 2.5vw, 32px);
-	border: 4px ridge var(--grid-minor);
+	/* The rail and section breaks frame the outside; cells draw each seam once. */
+	outline: 1px solid var(--color-ember-faint);
 
 	&:hover {
 		background: color-mix(in srgb, var(--color-dimOrange) 5%, transparent);
@@ -77,15 +80,6 @@
 	}
 }
 
-/* Fill the one vacant cell when the final desktop row has two projects,
-   so its shared horizontal divider still reaches the right rail. */
-@media (min-width: 901px) {
-	.projects:has(> .projectCell:nth-child(3n + 2):last-child)::after {
-		content: "";
-		border-top: 1px double var(--grid-minor);
-	}
-}
-
 .projectsGlow {
 	position: absolute;
 	right: -50%;
@@ -107,26 +101,10 @@
 	.projects {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
-	.projectCell:nth-child(3n) {
-		border-right: 1px double var(--grid-minor);
-	}
-	.projectCell:nth-child(2n) {
-		border-right: 0;
-	}
-	.projectCell:nth-child(3) {
-		border-top: 1px double var(--grid-minor);
-	}
 }
 
 @media (max-width: 600px) {
 	.projects {
 		grid-template-columns: minmax(0, 1fr);
-	}
-	.projectCell {
-		border-right: 0 !important;
-		border-top: 1px double var(--grid-minor);
-	}
-	.projectCell:first-child {
-		border-top: 0;
 	}
 }

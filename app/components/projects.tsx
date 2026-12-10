@@ -11,8 +11,8 @@ export function Projects() {
 	const projects = getProjects()
 
 	return (
-		<SectionLayout className="ember-crossings projects-band h-full grow">
-			<SectionContent className={styles.projects}>
+		<SectionLayout className="ember-crossings grow">
+			<SectionContent className={styles.projects} classWrapper="h-full">
 				{projects
 					.sort((a, b) => {
 						if (Number(a.metadata.sort) > Number(b.metadata.sort)) {

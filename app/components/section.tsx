@@ -55,7 +55,7 @@ function SectionLayout({
 			data-border-top={borderTop}
 		>
 			<Side side="left" />
-			<Root className={cn("border-t-2 border-double", classInner)}>
+			<Root className={cn("border-t-1 border-double", classInner)}>
 				{children}
 			</Root>
 			<Side side="right" />

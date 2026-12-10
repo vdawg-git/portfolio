@@ -85,7 +85,7 @@ export default async function Project(props: { params: Promise<Parameter> }) {
 			/>
 
 			<SectionLayout className="ember-crossings">
-				<SectionContent className={styles.header}>
+				<SectionContent className={styles.header} classWrapper="bg-bg0/60">
 					<div className={styles.intro}>
 						{metadata.image && (
 							<img

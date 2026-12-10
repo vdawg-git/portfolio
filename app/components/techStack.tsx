@@ -41,9 +41,15 @@ export type Tech =
 	| "redux"
 	| "xstate"
 	| "opentui"
+	| "bun"
+	| "sveltekit"
+	| "javascript"
 type Data = Record<Tech, { name: string; Icon?: React.FC }>
 
 const techstacks: Data = {
+	bun: { name: "Bun" },
+	sveltekit: { name: "SvelteKit" },
+	javascript: { name: "JavaScript" },
 	blender: { name: "Blender", Icon: () => <SkillIconsBlenderDark /> },
 	opentui: { name: "OpenTui" },
 	xstate: { name: "XState Store", Icon: () => <XStateIcon /> },

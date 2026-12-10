@@ -37,12 +37,12 @@
 
 .stack {
 	min-width: 0;
-	border-left: 1px solid var(--grid-minor);
 	padding: clamp(24px, 4vw, 48px) clamp(16px, 2vw, 28px);
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
 	gap: 16px;
+	background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3cline  x1='2' y1='0' x2='2' y2='100%25'  width='100%25' height='100%25' fill='none' stroke='%23765335' stroke-width='1' stroke-dasharray='6%2c 14' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
 }
 
 .stackTitle {

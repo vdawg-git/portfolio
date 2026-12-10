@@ -1,5 +1,5 @@
 import Link from "next/link"
-import "./projects.css"
+import styles from "./projects.module.css"
 
 import { getProjects } from "app/projects/utils"
 import clsx from "clsx"
@@ -13,7 +13,7 @@ export function Projects() {
 
 	return (
 		<SectionLayout className="ember-crossings projects-band">
-			<SectionContent className="projects">
+			<SectionContent className={styles.projects}>
 				{projects
 					.sort((a, b) => {
 						if (Number(a.metadata.sort) > Number(b.metadata.sort)) {
@@ -24,14 +24,14 @@ export function Projects() {
 					.map((data) => ProjectItem(data))}
 			</SectionContent>
 
-			<div className="projects-glow" aria-hidden="true" />
+			<div className={styles.projectsGlow} aria-hidden="true" />
 		</SectionLayout>
 	)
 }
 
 function ProjectItem({ metadata, slug }: MarkdownData) {
 	return (
-		<div className="project-cell group" key={slug}>
+		<div className={`${styles.projectCell} group`} key={slug}>
 			{metadata.image && (
 				<Link
 					key={slug}
@@ -44,7 +44,8 @@ function ProjectItem({ metadata, slug }: MarkdownData) {
 						width={144}
 						height={144}
 						className={clsx(
-							`img-filter     p-2 max-h-[144px]        object-cover min-h-[144px]    `,
+							styles.imgFilter,
+							"p-2 max-h-[144px]        object-cover min-h-[144px]",
 							!metadata.pixelate && "md:[--pixelate:url(#pixelate)]"
 						)}
 					/>

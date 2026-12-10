@@ -1,21 +1,27 @@
 import { Slot } from "radix-ui/slot"
 import { cn } from "app/lib/helper"
-import "./section.css"
+import styles from "./section.module.css"
 import type { ReactNode } from "react"
 
 function SectionContent({
 	children,
 	className,
-	classWrapper
+	classWrapper,
+	asChild
 }: {
 	children: ReactNode
 	className?: string
 	classWrapper?: string
+	asChild?: boolean
 }) {
+	const Root = asChild ? Slot : "div"
+
 	return (
-		<div className={cn("grid-frame section-content", classWrapper)}>
-			<div className={cn("section-inner", className)}>{children}</div>
-		</div>
+		<Root className={cn("grid-frame", styles.sectionContent, classWrapper)}>
+			<div className={cn("section-inner", styles.sectionInner, className)}>
+				{children}
+			</div>
+		</Root>
 	)
 }
 
@@ -33,7 +39,7 @@ function SectionLayout({
 	const Root = asChild ? Slot : "section"
 
 	return (
-		<Root className={cn("section-band", className)} data-border={border}>
+		<Root className={cn(styles.sectionBand, className)} data-border={border}>
 			{children}
 		</Root>
 	)

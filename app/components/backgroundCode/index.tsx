@@ -1,7 +1,7 @@
 "use client"
 import { useEffect } from "react"
 import { initializeCodeBackground } from "./backgroundCodeHelper"
-import "./code.css"
+import styles from "./code.module.css"
 
 export function BackgroundCode() {
 	useEffect(() => {
@@ -13,8 +13,8 @@ export function BackgroundCode() {
 	}, [])
 
 	return (
-		<div className="code-wrapper">
-			<div className="code-layer">
+		<div className={styles.codeWrapper}>
+			<div className={styles.codeLayer}>
 				<pre>
 					<code
 						id="bg-code"

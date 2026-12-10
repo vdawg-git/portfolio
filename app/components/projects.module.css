@@ -5,7 +5,7 @@
 	text-shadow: none;
 }
 
-.project-cell {
+.projectCell {
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -15,39 +15,39 @@
 	border-right: 1px solid var(--grid-minor);
 }
 
-.project-cell:nth-child(3n),
-.project-cell:last-child {
+.projectCell:nth-child(3n),
+.projectCell:last-child {
 	border-right: 0;
 }
-.project-cell:nth-child(n + 4) {
+.projectCell:nth-child(n + 4) {
 	border-top: 1px solid var(--grid-minor);
 }
 
 /* Fill the one vacant cell when the final desktop row has two projects,
    so its shared horizontal divider still reaches the right rail. */
 @media (min-width: 901px) {
-	.projects:has(> .project-cell:nth-child(3n + 2):last-child)::after {
+	.projects:has(> .projectCell:nth-child(3n + 2):last-child)::after {
 		content: "";
 		border-top: 1px solid var(--grid-minor);
 	}
 }
 
-.project-cell:hover {
+.projectCell:hover {
 	background: rgb(216 166 87 / 5%);
 }
-.project-cell:focus-within {
+.projectCell:focus-within {
 	background: rgb(216 166 87 / 7%);
 }
 
-.projects .img-filter {
+.projects .imgFilter {
 	filter: saturate(2.5) sepia(0.6) var(--pixelate);
 }
-.projects .group:hover .img-filter,
-.projects .group:focus-within .img-filter {
+.projects :global(.group):hover .imgFilter,
+.projects :global(.group):focus-within .imgFilter {
 	filter: none;
 }
 
-.projects-glow {
+.projectsGlow {
 	position: absolute;
 	inset: 0;
 	pointer-events: none;
@@ -62,13 +62,13 @@
 	.projects {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
-	.project-cell:nth-child(3n) {
+	.projectCell:nth-child(3n) {
 		border-right: 1px solid var(--grid-minor);
 	}
-	.project-cell:nth-child(2n) {
+	.projectCell:nth-child(2n) {
 		border-right: 0;
 	}
-	.project-cell:nth-child(3) {
+	.projectCell:nth-child(3) {
 		border-top: 1px solid var(--grid-minor);
 	}
 }
@@ -77,11 +77,11 @@
 	.projects {
 		grid-template-columns: minmax(0, 1fr);
 	}
-	.project-cell {
+	.projectCell {
 		border-right: 0 !important;
 		border-top: 1px solid var(--grid-minor);
 	}
-	.project-cell:first-child {
+	.projectCell:first-child {
 		border-top: 0;
 	}
 }

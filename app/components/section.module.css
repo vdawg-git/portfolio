@@ -1,4 +1,4 @@
-.section-band {
+.sectionBand {
 	position: relative;
 	width: 100%;
 	min-width: 0;
@@ -8,35 +8,29 @@
 
 /* Subsections keep the full-width alignment, without the weight or glow of a
    page break. Their boundaries use the same quiet rule as the inner cells. */
-.section-band[data-border="minor"] {
+.sectionBand[data-border="minor"] {
 	border-top: 1px var(--tw-border-style) var(--grid-minor);
 	box-shadow: none;
 }
 
-.section-content {
+.sectionContent {
 	position: relative;
 	z-index: 1;
 	min-width: 0;
 }
 
-.section-inner {
+.sectionInner {
 	min-width: 0;
-	padding: clamp(16px, 2vw, 28px) clamp(16px, 2.5vw, 28px);
 }
 
-/* The footer keeps its established inset; compact spacing belongs to content. */
-footer.section-band .section-inner {
-	padding: clamp(24px, 4vw, 56px) clamp(20px, 3vw, 40px);
-}
-
-.hero-content > * {
+.sectionInner:global(.hero-content) > * {
 	max-width: 42rem;
 }
 
 /* The marks belong to the band, at the intersections of its one top rule
    and the frame rails. No decoration enters the reading or focus order. */
-.section-band.ember-crossings .section-content::before,
-.section-band.ember-crossings .section-content::after {
+.sectionBand:global(.ember-crossings) .sectionContent::before,
+.sectionBand:global(.ember-crossings) .sectionContent::after {
 	content: "";
 	position: absolute;
 	z-index: 2;
@@ -49,27 +43,27 @@ footer.section-band .section-inner {
 	pointer-events: none;
 }
 
-.section-band.ember-crossings .section-content::before {
+.sectionBand:global(.ember-crossings) .sectionContent::before {
 	left: -7px;
 }
 
-.section-band.ember-crossings .section-content::after {
+.sectionBand:global(.ember-crossings) .sectionContent::after {
 	right: -7px;
 }
 
 @media (max-width: 1239px) {
-	.section-band[data-border="major"]::before {
+	.sectionBand[data-border="major"]::before {
 		display: none;
 	}
 }
 
 @media (max-width: 640px) {
-	footer.section-band .section-inner {
+	footer.sectionBand :global(.section-inner) {
 		padding: 28px 20px;
 	}
 
-	.section-band.ember-crossings .section-content::before,
-	.section-band.ember-crossings .section-content::after {
+	.sectionBand:global(.ember-crossings) .sectionContent::before,
+	.sectionBand:global(.ember-crossings) .sectionContent::after {
 		width: 7px;
 		height: 7px;
 	}

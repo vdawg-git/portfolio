@@ -1,4 +1,4 @@
-.code-wrapper {
+.codeWrapper {
 	position: absolute;
 	inset: 0;
 	z-index: -30;
@@ -8,14 +8,31 @@
 	pointer-events: none;
 }
 
-.code-layer {
+.codeLayer {
 	position: absolute;
 	top: -7rem;
 	left: max(0px, calc(var(--grid-side-space) - 700px));
-	bottom: 0;
+	bottom: 7rem;
 	width: 1320px;
 	z-index: -50;
 	contain: style layout size;
 	font-size: 0.5rem;
 	opacity: 0.15;
+}
+
+@keyframes code-parallax {
+	from {
+		transform: translateY(0);
+	}
+
+	to {
+		transform: translateY(calc(50% - 50vh));
+	}
+}
+
+@supports (animation-timeline: scroll(root block)) {
+	.codeLayer {
+		animation: code-parallax linear both;
+		animation-timeline: scroll(root block);
+	}
 }

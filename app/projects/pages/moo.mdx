@@ -1,7 +1,7 @@
 ---
 title: "Moo"
 summary: "TUI music libary with smart playlists"
-techs: ["react", "xstate", "rxjs", "sqlite", "opentui", "drizzle", "typescript"]
+techs: ["typescript", "bun", "react", "opentui", "xstate", "rxjs", "sqlite", "drizzle"]
 image: "/images/projects/moo.svg"
 sort: 99
 color: "yellow"
@@ -11,7 +11,23 @@ link: "https://github.com/vdawg-git/moo"
 ## TLDR
 
 A terminal music player/library with nice declaritive smart-playlists.
-The playlists are easy to create, back-up and version control. Just simple Yaml.
+The playlists are easy to create, back-up and version control. Just simple YAML.
+
+## Example smart playlist
+
+A playlist is a `.yml` file in `~/.config/moo/playlists/`. Rules can combine `all` and `any` to filter tracks by their metadata:
+
+```yaml
+rules:
+  - all:
+      - genre:
+          includes: "electronic"
+      - any:
+          - artist:
+              includes: "Daft Punk"
+          - title:
+              includes: "remix"
+```
 
 ## Preview
 

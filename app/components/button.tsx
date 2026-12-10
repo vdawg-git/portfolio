@@ -11,12 +11,12 @@ const variantsContainer = cva(
 		variants: {
 			color: {
 				default: "text-gray2 hover:text-orange",
-				yellow: "text-orange",
-			},
+				yellow: "text-orange"
+			}
 		},
 		defaultVariants: {
-			color: "default",
-		},
+			color: "default"
+		}
 	}
 )
 
@@ -24,12 +24,12 @@ const variantsText = cva("group-hover/button:underline ", {
 	variants: {
 		color: {
 			default: "text-fg group-hover/button:text-yellow",
-			yellow: "text-yellow",
-		},
+			yellow: "text-yellow"
+		}
 	},
 	defaultVariants: {
-		color: "default",
-	},
+		color: "default"
+	}
 })
 
 type CustomButtonProps = (
@@ -41,8 +41,8 @@ type CustomButtonProps = (
 			as: "a"
 			href: string
 	  })
-) &
-	VariantProps<typeof variantsContainer>
+)
+	& VariantProps<typeof variantsContainer>
 
 export const Button: React.FC<CustomButtonProps> = ({
 	as: Tag = "button",

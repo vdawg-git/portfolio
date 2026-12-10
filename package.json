@@ -7,6 +7,7 @@
 	},
 	"dependencies": {
 		"@egoist/tailwindcss-icons": "^1.9.0",
+		"@fontsource/courier-prime": "5.3.1",
 		"@iconify-json/pixelarticons": "^1.2.2",
 		"@iconify-json/skill-icons": "^1.2.3",
 		"@tailwindcss/postcss": "4.1.13",
@@ -30,7 +31,8 @@
 		"tailwind-merge": "^3.3.1",
 		"tailwindcss": "4.1.13",
 		"type-fest": "5.0.0",
-		"typescript": "5.9.2"
+		"typescript": "5.9.2",
+		"yaml": "2.9.1"
 	},
 	"pnpm": {
 		"overrides": {

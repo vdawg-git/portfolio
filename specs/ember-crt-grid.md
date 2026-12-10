@@ -1,7 +1,7 @@
 # Ember CRT grid — visual design spec
 
 **Status:** Design target; not an implementation plan.  
-**Reference:** [zed.dev](https://zed.dev/) as viewed during this discussion. Borrow its *page-wide grid grammar*, not its paper aesthetic, content, or branding. If the reference site changes, the description below is the source of truth.
+**Reference:** [zed.dev](https://zed.dev/) as viewed during this discussion. Borrow its _page-wide grid grammar_, not its paper aesthetic, content, or branding. If the reference site changes, the description below is the source of truth.
 
 ## Goal
 
@@ -48,5 +48,5 @@ The existing dark palette, `DepartureMono` headline font, scanlines, grain, warm
 
 ## Open decisions before implementation
 
-- Should diamonds mark every *major* section break or only the most important ones? Start sparse and add only if the page needs rhythm.
+- Should diamonds mark every _major_ section break or only the most important ones? Start sparse and add only if the page needs rhythm.
 - How far should the framed grid extend on long project-detail pages: around the whole article, or primarily at section boundaries? Preserve reading comfort over symmetry.

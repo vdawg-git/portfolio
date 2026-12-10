@@ -7,8 +7,8 @@ import Image from "next/image"
 // Lets keep it simple for now
 const navItems = {
 	"/projects": {
-		ToRender: () => <>Projects</>,
-	},
+		ToRender: () => <>Projects</>
+	}
 }
 
 export function Navbar() {

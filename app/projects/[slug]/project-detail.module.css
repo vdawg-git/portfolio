@@ -1,0 +1,179 @@
+.page {
+	width: 100%;
+	min-width: 0;
+	/* Heading rules use the actual page width, not 100vw (which includes the scrollbar). */
+	container-type: inline-size;
+}
+
+:global(.section-inner).header {
+	padding: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(220px, 30%);
+	align-items: stretch;
+}
+
+.intro {
+	min-width: 0;
+	padding: clamp(24px, 4vw, 48px);
+}
+
+.title {
+	font-size: clamp(1.75rem, 3.8vw, 3rem);
+	line-height: 1.12;
+	overflow-wrap: anywhere;
+	margin: 0 0 16px;
+}
+
+.summary {
+	max-width: 52ch;
+	color: var(--color-gray2);
+	font-size: clamp(16px, 1.5vw, 19px);
+	line-height: 1.5;
+}
+
+.projectLink {
+	margin-top: 20px;
+}
+
+.stack {
+	min-width: 0;
+	border-left: 1px solid var(--grid-minor);
+	padding: clamp(24px, 4vw, 48px) clamp(16px, 2vw, 28px);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 16px;
+}
+
+.stackTitle {
+	margin: 0;
+	color: var(--color-gray1);
+	font-size: 15px;
+	font-weight: 400;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.projectLink:focus-visible,
+.article :global(a):focus-visible {
+	outline: 2px solid var(--color-orange);
+	outline-offset: 4px;
+}
+
+.image {
+	display: block;
+	width: clamp(100px, 15vw, 160px);
+	height: clamp(100px, 15vw, 160px);
+	margin-bottom: clamp(20px, 3vw, 32px);
+	object-fit: contain;
+	opacity: 0.85;
+}
+
+.article :global(p),
+.article :global(ul),
+.article :global(ol) {
+	max-width: 72ch;
+}
+
+.article :global(a) {
+	max-width: 100%;
+}
+
+.article :global(a span) {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.article :global(h2) {
+	position: relative;
+	margin-top: clamp(24px, 3vw, 36px);
+	margin-bottom: 16px;
+	padding-top: clamp(16px, 2vw, 24px);
+	font-size: clamp(1.45rem, 2.5vw, 2rem);
+	line-height: 1.25;
+	scroll-margin-top: 24px;
+}
+
+/* Chapter rules cross the gutters, but stay subordinate to page breaks.
+   An opening H2 borrows the article band's single rule instead. */
+.article :global(h2)::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: 100cqw;
+	border-top: 1px solid var(--grid-minor);
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+.article :global(h2:first-child) {
+	margin-top: 0;
+	padding-top: 0;
+}
+
+.article :global(h2:first-child)::before {
+	content: none;
+}
+
+.article :global(h3) {
+	position: relative;
+	margin-top: 36px;
+	margin-bottom: 14px;
+	font-size: clamp(1.1rem, 2vw, 1.35rem);
+	line-height: 1.35;
+	scroll-margin-top: 24px;
+}
+
+.article :global(img),
+.article :global(video) {
+	max-width: 100%;
+}
+
+.article :global(pre) {
+	max-width: 100%;
+}
+
+/* The shared prose stylesheet hides heading links with visibility:hidden,
+   which removes them from keyboard navigation. Keep them focusable here. */
+.article :global(.anchor) {
+	visibility: visible;
+	opacity: 0;
+	width: auto;
+}
+
+.article :global(.anchor:hover),
+.article :global(*:hover > .anchor),
+.article :global(.anchor:focus-visible) {
+	opacity: 1;
+}
+
+@media (max-width: 640px) {
+	:global(.section-inner).header {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.intro {
+		padding: 24px 20px;
+	}
+
+	.stack {
+		border-left: 0;
+		border-top: 1px solid var(--grid-minor);
+		padding: 20px;
+	}
+
+	.image {
+		width: 112px;
+		height: 112px;
+	}
+
+	.title {
+		font-size: clamp(1.4rem, 6vw, 1.75rem);
+	}
+
+	.article :global(h2) {
+		margin-top: 24px;
+		padding-top: 16px;
+	}
+}

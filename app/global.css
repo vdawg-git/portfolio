@@ -2,110 +2,188 @@
 @config "../tailwind.config.js";
 
 @theme {
-  --font-mono: "DepartureMono", "Courier Prime", monospace;
-  --font-sans: "DepartureMono", "Courier Prime", monospace;
-  --color-*: initial;
-  --text-*: initial;
-  --text-xs: 0.5rem;
-  --text-base: 1rem;
-  --text-lg: 2rem;
-  --text-xl: 3rem;
-  --text-2xl: 4rem;
-  --tracking-*: initial;
+	--font-mono: "DepartureMono", "Courier Prime", monospace;
+	--font-sans: "Courier Prime", "Courier New", monospace;
+	--color-*: initial;
+	--tracking-*: initial;
 
-  --color-fg0: #ddc7a1;
-  --color-fg: #d4be98;
-  --color-fg1: #c5b18d;
-  --color-red: #ea6962;
-  --color-orange: #e78a4e;
-  --color-yellow: #d8a657;
-  --color-green: #a9b665;
-  --color-aqua: #89b482;
-  --color-blue: #7daea3;
-  --color-purple: #d3869b;
-  --color-dimOrange: #bd6f3e;
-  --color-dimYellow: #c18f41;
-  --color-dimGreen: #8f9a52;
-  --color-dimAqua: #72966c;
-  --color-dimBlue: #68948a;
-  --color-dimPurple: #ab6c7d;
-  --color-bg0: #0a0a0a;
-  --color-bg1: #1c1c1c;
-  --color-bg: #292828;
-  --color-bg2: #32302f;
-  --color-bg3: #383432;
-  --color-bg4: #3c3836;
-  --color-bg5: #45403d;
-  --color-bg6: #504945;
-  --color-bg7: #5a524c;
-  --color-bg8: #665c54;
-  --color-bg9: #7c6f64;
-  --color-gray0: #7c6f64;
-  --color-gray1: #928374;
-  --color-gray2: #a89984;
+	--color-fg0: #ddc7a1;
+	--color-fg: #d4be98;
+	--color-fg1: #c5b18d;
+	--color-red: #ea6962;
+	--color-orange: #e78a4e;
+	--color-yellow: #d8a657;
+	--color-green: #a9b665;
+	--color-aqua: #89b482;
+	--color-blue: #7daea3;
+	--color-purple: #d3869b;
+	--color-dimOrange: #bd6f3e;
+	--color-dimYellow: #c18f41;
+	--color-dimGreen: #8f9a52;
+	--color-dimAqua: #72966c;
+	--color-dimBlue: #68948a;
+	--color-dimPurple: #ab6c7d;
+	--color-bg0: #0a0a0a;
+	--color-bg1: #1c1c1c;
+	--color-bg: #292828;
+	--color-bg2: #32302f;
+	--color-bg3: #383432;
+	--color-bg4: #3c3836;
+	--color-bg5: #45403d;
+	--color-bg6: #504945;
+	--color-bg7: #5a524c;
+	--color-bg8: #665c54;
+	--color-bg9: #7c6f64;
+	--color-gray0: #7c6f64;
+	--color-gray1: #928374;
+	--color-gray2: #a89984;
 }
 
 .text-lg,
 .text--xl,
 .text-2xl {
-  line-height: 1.1;
+	line-height: 1.1;
 }
 
 @font-face {
-  font-family: "DepartureMono";
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  src: url("/DepartureMono-Regular.woff2") format("woff2");
+	font-family: "DepartureMono";
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	src: url("/DepartureMono-Regular.woff2") format("woff2");
 }
 
 html {
-  font-family: "DepartureMono", "Courier Prime", monospace;
-  color: var(--color-fg0);
-  color-scheme: dark;
-  min-width: 360px;
-  text-shadow: 0 0 6px theme(colors.red / 25%);
+	font-family: var(--font-sans);
+	color: var(--color-fg0);
+	color-scheme: dark;
+	text-shadow: 0 0 6px theme(colors.red / 15%);
+}
+
+:root {
+	--grid-frame: 1100px;
+	--grid-gutter: clamp(12px, 3vw, 36px);
+	--grid-major-width: 6px;
+	--grid-rail: #765335;
+	--grid-rule: rgba(150, 100, 60, 0.5);
+	--grid-minor: rgb(216 166 87 / 24%);
+	/* The same centered width drives the content rails and outer gutter details. */
+	--grid-content-width: min(
+		calc(100% - 2 * var(--grid-gutter)),
+		var(--grid-frame)
+	);
+	--grid-side-space: calc((100% - var(--grid-content-width)) / 2);
+}
+
+body::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	background-image:
+		linear-gradient(to right, rgb(216 166 87 / 2%) 1px, transparent 1px),
+		linear-gradient(to bottom, rgb(216 166 87 / 2%) 1px, transparent 1px);
+	background-size: 40px 40px;
+}
+
+/* A pair of quiet guide rails bisects the outer fields; none enter the frame. */
+body::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	background-image:
+		linear-gradient(
+			to right,
+			transparent,
+			rgb(216 166 87 / 16%) 1px,
+			transparent 2px
+		),
+		linear-gradient(
+			to right,
+			transparent,
+			rgb(216 166 87 / 16%) 1px,
+			transparent 2px
+		);
+	background-size: 3px 100%;
+	background-position:
+		left calc(var(--grid-side-space) / 2) top,
+		right calc(var(--grid-side-space) / 2) top;
+	background-repeat: no-repeat;
+}
+
+.grid-frame {
+	width: var(--grid-content-width);
+	margin-inline: auto;
+	border-inline: var(--grid-major-width) double var(--grid-rail);
+	box-shadow:
+		-4px 0 16px rgb(231 138 78 / 5%),
+		4px 0 16px rgb(231 138 78 / 5%);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.title {
+	font-family: "DepartureMono", "Courier Prime", monospace;
+}
+
+@media (max-width: 1239px) {
+	body::after {
+		display: none;
+	}
+}
+
+@media (max-width: 640px) {
+	body::before {
+		display: none;
+	}
 }
 
 /* icons */
 svg[width="1em"][height="1em"] {
-  filter: drop-shadow(0 0 6px theme(colors.red / 25%));
+	filter: drop-shadow(0 0 6px theme(colors.red / 25%));
 }
 
 ::selection {
-  background-color: var(--color-dimYellow);
-  color: var(--color-bg0);
-  text-shadow: none;
+	background-color: var(--color-dimYellow);
+	color: var(--color-bg0);
+	text-shadow: none;
 }
 
 :root {
-  --sh-class: theme(colors.red);
-  --sh-identifier: theme(colors.fg);
-  --sh-sign: theme(colors.gray2);
-  --sh-string: theme(colors.green);
-  --sh-keyword: theme(colors.red);
-  --sh-comment: theme(colors.gray1);
-  --sh-jsxliterals: theme(colors.purple);
-  --sh-property: theme(colors.orange);
-  --sh-entity: theme(colors.orange);
+	--sh-class: theme(colors.red);
+	--sh-identifier: theme(colors.fg);
+	--sh-sign: theme(colors.gray2);
+	--sh-string: theme(colors.green);
+	--sh-keyword: theme(colors.red);
+	--sh-comment: theme(colors.gray1);
+	--sh-jsxliterals: theme(colors.purple);
+	--sh-property: theme(colors.orange);
+	--sh-entity: theme(colors.orange);
 }
 
 .prose {
-  @apply text-gray2;
+	@apply text-gray2 text-xl;
 }
 
 .prose .anchor {
-  @apply absolute invisible no-underline;
+	@apply absolute invisible no-underline;
 
-  margin-left: -1em;
-  padding-right: 0.5em;
-  width: 80%;
-  max-width: 700px;
-  cursor: pointer;
+	margin-left: -1em;
+	padding-right: 0.5em;
+	width: 80%;
+	max-width: 700px;
+	cursor: pointer;
 }
 
 .anchor:hover {
-  @apply visible;
+	@apply visible;
 }
 
 /* .prose a {
@@ -113,65 +191,65 @@ svg[width="1em"][height="1em"] {
 } */
 
 .prose .anchor:after {
-  @apply text-current;
-  content: "#";
+	@apply text-current;
+	content: "#";
 }
 
 .prose *:hover > .anchor {
-  @apply visible;
+	@apply visible;
 }
 
 .prose pre {
-  background-color: color-mix(in srgb, black 30%, theme(colors.bg0));
-  @apply !leading-[1]  overflow-x-auto border-6 border-double    border-bg py-2 px-3;
+	background-color: color-mix(in srgb, black 30%, theme(colors.bg0));
+	@apply !leading-[1]  overflow-x-auto border-6 border-double    border-bg py-2 px-3;
 }
 
 .prose code {
-  @apply px-4 py-2;
+	@apply px-4 py-2;
 }
 
 .prose pre code {
-  @apply text-[14px];
-  border: initial;
+	@apply text-[14px];
+	border: initial;
 }
 
 .prose img {
-  /* Don't apply styles to next/image */
-  @apply m-0 p-1;
-  border: 4px double var(--color-bg);
-  /* box-shadow: 6px 6px 0px var(--color-bg); */
+	/* Don't apply styles to next/image */
+	@apply m-0 p-1;
+	border: 4px double var(--color-bg);
+	/* box-shadow: 6px 6px 0px var(--color-bg); */
 }
 
 .prose p {
-  @apply my-4  max-w-[80ch];
+	@apply my-4  max-w-[80ch];
 }
 
 .prose h1 {
-  @apply font-bold text-red text-lg  mt-6 mb-2;
+	@apply font-bold text-red text-lg  mt-6 mb-2;
 }
 
 .prose h2 {
-  @apply font-medium text-green text-lg  mt-6 mb-2;
+	@apply font-medium text-green text-lg  mt-6 mb-2;
 }
 
 .prose h3 {
-  @apply font-medium text-blue  mt-6 mb-2;
+	@apply font-medium text-blue  mt-6 mb-2;
 }
 
 .prose h4 {
-  @apply font-medium  mt-6 mb-2;
+	@apply font-medium  mt-6 mb-2;
 }
 
 .prose strong {
-  @apply font-medium;
+	@apply font-medium;
 }
 
 .prose ul {
-  @apply list-disc pl-6;
+	@apply list-disc pl-6;
 }
 
 .prose ol {
-  @apply list-decimal pl-6;
+	@apply list-decimal pl-6;
 }
 
 /* .prose > :first-child { */
@@ -181,55 +259,55 @@ svg[width="1em"][height="1em"] {
 /* } */
 
 pre::-webkit-scrollbar {
-  display: none;
+	display: none;
 }
 
 pre {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+	-ms-overflow-style: none; /* IE and Edge */
+	scrollbar-width: none; /* Firefox */
 }
 
 /* Remove Safari input shadow on mobile */
 input[type="text"],
 input[type="email"] {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
 }
 
 table {
-  display: block;
-  max-width: fit-content;
-  overflow-x: auto;
-  white-space: nowrap;
+	display: block;
+	max-width: fit-content;
+	overflow-x: auto;
+	white-space: nowrap;
 }
 
 .title {
-  text-wrap: balance;
+	text-wrap: balance;
 }
 
 .scanlines {
-  height: 100vh;
-  width: 100vw;
-  position: fixed;
-  inset: 0;
-  z-index: 9991;
-  opacity: 0.15;
-  mix-blend-mode: luminosity;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    transparent,
-    transparent 5px,
-    color-mix(in srgb, black 90%, theme(colors.dimOrange)) 6px,
-    theme(colors.bg0) 7px
-  );
+	height: 100vh;
+	width: 100vw;
+	position: fixed;
+	inset: 0;
+	z-index: 9991;
+	opacity: 0.15;
+	mix-blend-mode: luminosity;
+	pointer-events: none;
+	background: repeating-linear-gradient(
+		transparent,
+		transparent 5px,
+		color-mix(in srgb, black 90%, theme(colors.dimOrange)) 6px,
+		theme(colors.bg0) 7px
+	);
 }
 
 .shadow-flat {
-  --tw-shadow:
-    0 0px 6px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)),
-    0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-  box-shadow:
-    var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
-    var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+	--tw-shadow:
+		0 0px 6px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)),
+		0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+	box-shadow:
+		var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+		var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 }

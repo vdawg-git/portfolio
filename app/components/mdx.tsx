@@ -70,7 +70,8 @@ function createHeading(level: number) {
 					href: `#${slug}`,
 					key: `link-${slug}`,
 					className: "anchor",
-				}),
+					"aria-label": `Link to ${typeof children === "string" ? children : slug.replaceAll("-", " ")}`
+				})
 			],
 			children
 		)
@@ -90,7 +91,7 @@ const components = {
 	h6: createHeading(6),
 	a: CustomLink,
 	code: Code,
-	Table,
+	Table
 }
 
 export function CustomMDX(props: MDXRemoteProps) {

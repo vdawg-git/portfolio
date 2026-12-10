@@ -1,3 +1,76 @@
-.section {
-  filter: drop-shadow(0px 0px 4px color-mix(in srgb, #ff7f5c, transparent 40%));
+.section-band {
+	position: relative;
+	width: 100%;
+	min-width: 0;
+	border-top: 1px var(--tw-border-style) var(--grid-rule);
+	box-shadow: 0 -3px 14px rgb(231 138 78 / 7%);
+}
+
+/* Subsections keep the full-width alignment, without the weight or glow of a
+   page break. Their boundaries use the same quiet rule as the inner cells. */
+.section-band[data-border="minor"] {
+	border-top: 1px var(--tw-border-style) var(--grid-minor);
+	box-shadow: none;
+}
+
+.section-content {
+	position: relative;
+	z-index: 1;
+	min-width: 0;
+}
+
+.section-inner {
+	min-width: 0;
+	padding: clamp(16px, 2vw, 28px) clamp(16px, 2.5vw, 28px);
+}
+
+/* The footer keeps its established inset; compact spacing belongs to content. */
+footer.section-band .section-inner {
+	padding: clamp(24px, 4vw, 56px) clamp(20px, 3vw, 40px);
+}
+
+.hero-content > * {
+	max-width: 42rem;
+}
+
+/* The marks belong to the band, at the intersections of its one top rule
+   and the frame rails. No decoration enters the reading or focus order. */
+.section-band.ember-crossings .section-content::before,
+.section-band.ember-crossings .section-content::after {
+	content: "";
+	position: absolute;
+	z-index: 2;
+	top: calc(var(--grid-major-width) / -2 - 1px);
+	width: 8px;
+	height: 8px;
+	background: var(--color-orange);
+	box-shadow: 0 0 9px rgb(231 138 78 / 50%);
+	transform: rotate(45deg);
+	pointer-events: none;
+}
+
+.section-band.ember-crossings .section-content::before {
+	left: -7px;
+}
+
+.section-band.ember-crossings .section-content::after {
+	right: -7px;
+}
+
+@media (max-width: 1239px) {
+	.section-band[data-border="major"]::before {
+		display: none;
+	}
+}
+
+@media (max-width: 640px) {
+	footer.section-band .section-inner {
+		padding: 28px 20px;
+	}
+
+	.section-band.ember-crossings .section-content::before,
+	.section-band.ember-crossings .section-content::after {
+		width: 7px;
+		height: 7px;
+	}
 }

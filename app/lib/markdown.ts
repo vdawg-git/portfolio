@@ -1,5 +1,7 @@
+import { Tech } from "app/components/techStack"
 import fs from "node:fs"
 import path from "node:path"
+import { parse as parseYaml } from "yaml"
 
 type Metadata = {
 	title: string
@@ -11,6 +13,7 @@ type Metadata = {
 	banner?: string
 	pixelate?: boolean
 	link?: string
+	techs?: readonly Tech[]
 }
 
 export type MarkdownData = {
@@ -20,26 +23,12 @@ export type MarkdownData = {
 }
 
 function parseFrontmatter(fileContent: string) {
-	const frontmatterRegex = /---\s*([\s\S]*?)\s*---/
-	const match = frontmatterRegex.exec(fileContent)
-	const frontMatterBlock = match![1]
-	const content = fileContent.replace(frontmatterRegex, "").trim()
-	const frontMatterLines = frontMatterBlock.trim().split("\n")
-	const metadata: Partial<Metadata> = frontMatterLines.reduce(
-		(accumulator, line) => {
-			const [key, ...valueArr] = line.split(": ")
-			const value = valueArr
-				.join(": ")
-				.trim()
-				.replace(/^['"](.*)['"]$/, "$1") // Remove quotes
-			// @ts-ignore wut
-			accumulator[key.trim() as keyof Metadata] = value
-			return accumulator
-		},
-		{} as Partial<Metadata>,
-	)
+	const match = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(fileContent)
+	if (!match) throw new Error("Missing or malformed MDX frontmatter")
 
-	return { metadata: metadata as Metadata, content }
+	const metadata = parseYaml(match[1]) as Metadata
+	const content = fileContent.slice(match[0].length).trim()
+	return { metadata, content }
 }
 
 function getMDXFiles(dir: string) {
@@ -59,7 +48,7 @@ export function getMDXData(dir: string): MarkdownData[] {
 		return {
 			metadata,
 			slug,
-			content,
+			content
 		}
 	})
 }

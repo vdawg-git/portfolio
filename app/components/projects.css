@@ -1,14 +1,87 @@
 .projects {
-	filter: drop-shadow(0px 0px 4px color-mix(in srgb, #ff7f5c, transparent 40%));
-
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	padding: 0;
 	text-shadow: none;
-	color: var(--color-dimYellow);
+}
 
-	.img-filter {
-		filter: saturate(2.5) sepia(0.6) var(--pixelate);
+.project-cell {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+	padding: clamp(20px, 2.5vw, 32px);
+	border-right: 1px solid var(--grid-minor);
+}
 
-		.group:hover & {
-			filter: none;
-		}
+.project-cell:nth-child(3n),
+.project-cell:last-child {
+	border-right: 0;
+}
+.project-cell:nth-child(n + 4) {
+	border-top: 1px solid var(--grid-minor);
+}
+
+/* Fill the one vacant cell when the final desktop row has two projects,
+   so its shared horizontal divider still reaches the right rail. */
+@media (min-width: 901px) {
+	.projects:has(> .project-cell:nth-child(3n + 2):last-child)::after {
+		content: "";
+		border-top: 1px solid var(--grid-minor);
+	}
+}
+
+.project-cell:hover {
+	background: rgb(216 166 87 / 5%);
+}
+.project-cell:focus-within {
+	background: rgb(216 166 87 / 7%);
+}
+
+.projects .img-filter {
+	filter: saturate(2.5) sepia(0.6) var(--pixelate);
+}
+.projects .group:hover .img-filter,
+.projects .group:focus-within .img-filter {
+	filter: none;
+}
+
+.projects-glow {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: radial-gradient(
+		ellipse at 70% 75%,
+		rgb(231 138 78 / 6%),
+		transparent 55%
+	);
+}
+
+@media (max-width: 900px) {
+	.projects {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.project-cell:nth-child(3n) {
+		border-right: 1px solid var(--grid-minor);
+	}
+	.project-cell:nth-child(2n) {
+		border-right: 0;
+	}
+	.project-cell:nth-child(3) {
+		border-top: 1px solid var(--grid-minor);
+	}
+}
+
+@media (max-width: 600px) {
+	.projects {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.project-cell {
+		border-right: 0 !important;
+		border-top: 1px solid var(--grid-minor);
+	}
+	.project-cell:first-child {
+		border-top: 0;
 	}
 }

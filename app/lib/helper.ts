@@ -26,7 +26,7 @@ export function formatDate(date: string, includeRelative = false) {
 	const fullDate = targetDate.toLocaleString("en-us", {
 		month: "long",
 		day: "numeric",
-		year: "numeric",
+		year: "numeric"
 	})
 
 	if (!includeRelative) {
@@ -39,4 +39,3 @@ export function formatDate(date: string, includeRelative = false) {
 export function cn(...inputs: ClassValue[]) {
 	return twMerge(clsx(inputs))
 }
-

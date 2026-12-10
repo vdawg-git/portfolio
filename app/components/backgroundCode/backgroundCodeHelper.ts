@@ -7,7 +7,7 @@ export function initializeCodeBackground() {
 	const codeWorker = new Worker(
 		new URL("./backgroundCode.worker.ts", import.meta.url),
 		{
-			type: "module",
+			type: "module"
 		}
 	)
 
@@ -20,7 +20,7 @@ export function initializeCodeBackground() {
 			childList: true,
 			subtree: true,
 			characterData: false,
-			attributes: true,
+			attributes: true
 		})
 
 		return () => observer.disconnect()
@@ -75,4 +75,3 @@ function getAppHTML() {
 function getAppElement() {
 	return document.querySelector("main")!
 }
-

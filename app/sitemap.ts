@@ -9,12 +9,12 @@ export default async function sitemap() {
 	//   lastModified: post.metadata.publishedAt,
 	// }))
 	const projects = getProjects().map((project) => ({
-		url: `${baseUrl}/projects/${project.slug}`,
+		url: `${baseUrl}/projects/${project.slug}`
 	}))
 
 	let routes = [""].map((route) => ({
 		url: `${baseUrl}${route}`,
-		lastModified: new Date().toISOString().split("T")[0],
+		lastModified: new Date().toISOString().split("T")[0]
 	}))
 
 	return [...routes, ...projects]

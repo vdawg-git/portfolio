@@ -1,53 +1,42 @@
-import { Slot } from "radix-ui/slot";
-import { cn } from "app/lib/helper";
-import { ReactNode } from "react";
+import { Slot } from "radix-ui/slot"
+import { cn } from "app/lib/helper"
+import "./section.css"
+import type { ReactNode } from "react"
 
 function SectionContent({
-  children,
-  className,
-  asChild,
+	children,
+	className,
+	classWrapper
 }: {
-  children: ReactNode;
-  className?: string;
-  asChild?: boolean;
+	children: ReactNode
+	className?: string
+	classWrapper?: string
 }) {
-  const Root = asChild ? Slot : "div";
-
-  return (
-    <Root className="mx-auto w-full min-w-0 lg:max-w-4xl xl:max-w-5xl border border-blue px-4 lg:px-6">
-      <div
-        className={cn(
-          "w-full [border-style:double] border-0 border-t-4 leading-[1.1] [border-width:4px]",
-          className,
-        )}
-      >
-        {children}
-      </div>
-    </Root>
-  );
+	return (
+		<div className={cn("grid-frame section-content", classWrapper)}>
+			<div className={cn("section-inner", className)}>{children}</div>
+		</div>
+	)
 }
 
 function SectionLayout({
-  children,
-  className,
-  asChild,
+	children,
+	className,
+	asChild,
+	border = "major"
 }: {
-  children: ReactNode;
-  className?: string;
-  asChild?: boolean;
+	children: ReactNode
+	className?: string
+	asChild?: boolean
+	border?: "major" | "minor"
 }) {
-  const Root = asChild ? Slot : "section";
+	const Root = asChild ? Slot : "section"
 
-  return (
-    <Root
-      className={cn(
-        "w-full px-4 border-0 border-t-4  border-double  lg:px-6 flex items-center",
-        className,
-      )}
-    >
-      {children}
-    </Root>
-  );
+	return (
+		<Root className={cn("section-band", className)} data-border={border}>
+			{children}
+		</Root>
+	)
 }
 
-export { SectionContent, SectionLayout };
+export { SectionContent, SectionLayout }

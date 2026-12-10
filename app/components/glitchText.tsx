@@ -13,7 +13,7 @@ import {
 	merge,
 	of,
 	switchMap,
-	take,
+	take
 } from "rxjs"
 
 const chars =
@@ -55,7 +55,7 @@ export function GlitchText(props: {
 		}
 
 		const start$ = observeIntersection(element.current, {
-			rootMargin: "0px -200px 0px -200px",
+			rootMargin: "0px -200px 0px -200px"
 		}).pipe(
 			filter((entries) => entries.some((entry) => entry.isIntersecting)),
 			delay(props.startDelay ?? 0),
@@ -86,7 +86,9 @@ export function GlitchText(props: {
 							.slice(index, index + glitchedForward + 1)
 							.split("")
 							.map((char, charIndex) =>
-								char.match(/\s/) ? char : charIndex === 0 ? "|" : randomChar()
+								char.match(/\s/) ? char
+								: charIndex === 0 ? "|"
+								: randomChar()
 							)
 							.join("")
 

@@ -1,6 +1,7 @@
 "use client"
 import { useEffect } from "react"
 import { initializeCodeBackground } from "./backgroundCodeHelper"
+import "./code.css"
 
 export function BackgroundCode() {
 	useEffect(() => {
@@ -12,8 +13,8 @@ export function BackgroundCode() {
 	}, [])
 
 	return (
-		<div className="contain-[style_size_layout_paint] max-w-screen overflow-hidden -z-30 absolute inset-0 pointer-events-none">
-			<div className="contain-[style_layout_size] absolute -mt-28  duration-16   inset-0 -z-50 mx-auto max-w-[1320px] text-xs opacity-[15%]">
+		<div className="code-wrapper">
+			<div className="code-layer">
 				<pre>
 					<code
 						id="bg-code"

@@ -12,12 +12,12 @@ import {
 	of,
 	startWith,
 	Subject,
-	switchMap,
+	switchMap
 } from "rxjs"
 
 const colors = {
 	green: "rgb(137, 180, 130, 0.25)",
-	red: "rgb(234, 105, 98, 0.25)",
+	red: "rgb(234, 105, 98, 0.25)"
 }
 const longStringsRegex = /(?<==")([^"]{20,})(?=")/gm
 const noContentTagsRegex = /(<(\w*)[^>]*)><\/\2>/gm
@@ -37,7 +37,7 @@ const highlighted$ = message$.pipe(
 
 combineLatest([
 	highlighted$.pipe(auditTime(1800), startWith(undefined)),
-	highlighted$,
+	highlighted$
 ])
 	.pipe(
 		// Show diffs with the non-updated previous state
@@ -66,18 +66,17 @@ function formatHTML(html: string) {
 	return prettier.format(html, {
 		parser: "html",
 		printWidth: 160,
-		plugins: [prettierHtml],
+		plugins: [prettierHtml]
 	})
 }
 
 function diffPartToHTML(part: Change) {
-	const color = part.added
-		? colors.green
-		: part.removed
-			? colors.red
-			: undefined
+	const color =
+		part.added ? colors.green
+		: part.removed ? colors.red
+		: undefined
 
-	return color
-		? `<span style="background-color: ${color};">${part.value}</span>`
-		: part.value
+	return color ?
+			`<span style="background-color: ${color};">${part.value}</span>`
+		:	part.value
 }

@@ -19,7 +19,7 @@ import SkillIconsTailwindcssDark from "./icons/SkillIconsTailwindcssDark"
 import SkillIconsTypescript from "./icons/SkillIconsTypescript"
 import { XStateIcon } from "./icons/XState"
 
-type Tech =
+export type Tech =
 	| "blender"
 	| "sqlite"
 	| "drizzle"
@@ -40,87 +40,107 @@ type Tech =
 	| "electron"
 	| "redux"
 	| "xstate"
-type Data = Record<Tech, { name: string; Icon: React.FC }>
+	| "opentui"
+type Data = Record<Tech, { name: string; Icon?: React.FC }>
 
 const techstacks: Data = {
 	blender: { name: "Blender", Icon: () => <SkillIconsBlenderDark /> },
-	xstate: { name: "xstate", Icon: () => <XStateIcon /> },
+	opentui: { name: "OpenTui" },
+	xstate: { name: "XState Store", Icon: () => <XStateIcon /> },
 	figma: {
 		name: "Figma",
-		Icon: () => <SkillIconsFigmaDark />,
+		Icon: () => <SkillIconsFigmaDark />
 	},
 	astro: {
 		name: "Astro",
-		Icon: () => <SkillIconsAstro />,
+		Icon: () => <SkillIconsAstro />
 	},
 	linux: {
 		name: "Linux",
-		Icon: () => <SkillIconsLinuxDark />,
+		Icon: () => <SkillIconsLinuxDark />
 	},
 	next: {
 		name: "Next.js",
-		Icon: () => <SkillIconsNextjsDark />,
+		Icon: () => <SkillIconsNextjsDark />
 	},
 	photoshop: {
 		name: "Photoshop",
-		Icon: () => <SkillIconsPhotoshop />,
+		Icon: () => <SkillIconsPhotoshop />
 	},
 	react: {
 		name: "React",
-		Icon: () => <SkillIconsReactDark />,
+		Icon: () => <SkillIconsReactDark />
 	},
 	sqlite: {
 		name: "SQLite",
-		Icon: () => <SQLiteLogo />,
+		Icon: () => <SQLiteLogo />
 	},
 	drizzle: {
 		name: "Drizzle",
-		Icon: () => <DrizzleLogo />,
+		Icon: () => <DrizzleLogo />
 	},
 	rust: {
 		name: "Rust",
-		Icon: () => <SkillIconsRust />,
+		Icon: () => <SkillIconsRust />
 	},
 	rxjs: {
 		name: "RxJS",
-		Icon: () => <SkillIconsReactivexDark />,
+		Icon: () => <SkillIconsReactivexDark />
 	},
 	svelte: {
 		name: "Svelte",
-		Icon: () => <SkillIconsSvelte />,
+		Icon: () => <SkillIconsSvelte />
 	},
 	tailwind: {
 		name: "Tailwind",
-		Icon: () => <SkillIconsTailwindcssDark />,
+		Icon: () => <SkillIconsTailwindcssDark />
 	},
 	typescript: {
 		name: "TypeScript",
-		Icon: () => <SkillIconsTypescript />,
+		Icon: () => <SkillIconsTypescript />
 	},
 	electron: {
 		name: "Electron",
-		Icon: () => <SkillIconsElectron />,
+		Icon: () => <SkillIconsElectron />
 	},
 	node: {
 		name: "NodeJs",
-		Icon: () => <SkillIconsNodejsDark />,
+		Icon: () => <SkillIconsNodejsDark />
 	},
 	prisma: {
 		name: "Prisma",
-		Icon: () => <PrismaLogo />,
+		Icon: () => <PrismaLogo />
 	},
 	playwright: {
 		name: "Playwright",
-		Icon: () => <PlaywrightLogo />,
+		Icon: () => <PlaywrightLogo />
 	},
 	redux: {
 		name: "Redux",
-		Icon: () => <SkillIconsRedux />,
-	},
+		Icon: () => <SkillIconsRedux />
+	}
 }
 
 type Props = {
-	techs: Tech[]
+	techs: readonly Tech[]
+}
+
+export function TechStackList({ techs }: Props) {
+	return (
+		<ul
+			className="flex flex-col gap-x-4 text-lg gap-y-1 text-orange"
+			aria-label="Featured technologies"
+		>
+			{techs.map((key) => {
+				const techstack = techstacks[key]
+				if (!techstack) {
+					throw new TypeError(`Invalid techstack: ${key}`)
+				}
+
+				return <li key={key}>{techstack.name}</li>
+			})}
+		</ul>
+	)
 }
 
 export function TechStack({ techs }: Props) {
@@ -134,12 +154,11 @@ export function TechStack({ techs }: Props) {
 				const { Icon, name } = data
 
 				return (
-					<div
-						key={key}
-						className="size-8 md:size-16 sepia-70 hover:sepia-0"
-						title={name}
-					>
-						<Icon className="size-16 " />
+					<div key={key} className="flex items-center gap-2 text-sm text-gray2">
+						<span className="size-8 shrink-0 sepia-70 [&_svg]:size-full">
+							<Icon />
+						</span>
+						<span>{name}</span>
 					</div>
 				)
 			})}
